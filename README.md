@@ -56,7 +56,22 @@ This tool automates the entire process using AI powered localization engines.
   <img src="screenshots/app-settings.jpg" alt="App Settings" width="100%" />
 </p>
 
-## Getting Started
+## Quick Setup & Use (Windows)
+
+1. Download the latest **[ASO Localization Setup](https://github.com/sarhanco/aso-localization/releases)** installer
+2. Run the setup and install
+3. Launch the app from your desktop shortcut
+4. On first launch, a setup wizard will guide you:
+   - **Choose your UI language** (English, Turkish, German, or French)
+   - **Select a localization engine** (Claude AI, OpenAI, Google Translate Free, Google Translate API, or DeepL)
+   - **Enter your API key** (not required for Google Translate Free)
+5. Create your first app, fill in your store listing, select target languages, and localize!
+
+> No Node.js or terminal required. Just download, install, and start localizing.
+
+## Getting Started (Developer)
+
+If you want to run from source or contribute:
 
 ### Prerequisites
 
@@ -77,18 +92,13 @@ npm install
 npm run dev
 ```
 
-On first launch, a setup wizard will guide you through:
-1. **Choose your UI language** (English, Turkish, German, or French)
-2. **Select a localization engine** (Claude AI, OpenAI, Google Translate Free, Google Translate API, or DeepL)
-3. **Enter your API key** (not required for Google Translate Free)
-
-### Build
+### Build Installer
 
 ```bash
-npm run build
+npm run dist
 ```
 
-Built files will be in the `out/` directory.
+Built installer will be in the `release/` directory.
 
 ## How It Works
 

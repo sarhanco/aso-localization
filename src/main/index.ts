@@ -1,6 +1,6 @@
 import { app, BrowserWindow, ipcMain, dialog, nativeImage } from 'electron'
 import { join } from 'path'
-import { writeFileSync, mkdirSync } from 'fs'
+import { writeFileSync, mkdirSync, existsSync } from 'fs'
 import {
   initDatabase,
   getApps, createApp, renameApp, updateAppBrands, updateAppSourceLang, deleteApp, getAppDetail,
@@ -23,6 +23,13 @@ function getEngineFromSettings() {
   return { engine, model, apiKey, instance: createEngine(engine, model, apiKey) }
 }
 
+function getIconPath() {
+  // In dev: project root. In production: app.getAppPath() or process.resourcesPath
+  const devPath = join(__dirname, '../../resources/icon.png')
+  const prodPath = join(process.resourcesPath || '', 'icon.png')
+  return existsSync(devPath) ? devPath : prodPath
+}
+
 function createWindow() {
   mainWindow = new BrowserWindow({
     width: 1400,
@@ -30,7 +37,7 @@ function createWindow() {
     minWidth: 1100,
     minHeight: 700,
     title: 'ASO Localization',
-    icon: nativeImage.createFromPath(join(__dirname, '../../resources/icon.jpg')),
+    icon: nativeImage.createFromPath(getIconPath()),
     titleBarStyle: 'hidden',
     titleBarOverlay: {
       color: '#111111',
@@ -445,7 +452,7 @@ ${slotList}`
       minWidth: 600,
       minHeight: 400,
       title,
-      icon: nativeImage.createFromPath(join(__dirname, '../../resources/icon.jpg')),
+      icon: nativeImage.createFromPath(getIconPath()),
       backgroundColor: '#ffffff',
       autoHideMenuBar: true,
       webPreferences: {

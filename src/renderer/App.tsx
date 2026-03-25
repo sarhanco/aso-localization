@@ -1046,7 +1046,7 @@ export default function App() {
                           </div>
                           {issues.length > 0 && (
                             <div className="qa-issues">
-                              {issues.slice(0, 50).map((issue, idx) => {
+                              {issues.map((issue, idx) => {
                                 const li = ALL_LANGUAGES.find(l => l.code === issue.langCode)
                                 const issueField = fields.find(f => f.id === issue.fieldId)
                                 return (
@@ -1068,11 +1068,6 @@ export default function App() {
                                   </div>
                                 )
                               })}
-                              {issues.length > 50 && (
-                                <div style={{ textAlign: 'center', padding: '8px', fontSize: 11, color: '#444' }}>
-                                  {t('export.moreIssues', { count: issues.length - 50 })}
-                                </div>
-                              )}
                             </div>
                           )}
                         </div>
