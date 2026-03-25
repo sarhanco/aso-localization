@@ -1,0 +1,21 @@
+node_modules
+out
+dist
+.env
+.env.*
+*.db
+*.db-*
+
+# Build
+*.exe
+*.dmg
+*.AppImage
+*.snap
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local
+start.vbs
