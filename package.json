@@ -9,7 +9,7 @@
     "preview": "electron-vite preview"
   },
   "keywords": ["aso", "localization", "app-store", "google-play", "translation", "electron"],
-  "author": "sarhanco <sarhanntoprakkaya@gmail.com>",
+  "author": "sarhanco",
   "homepage": "https://mobileapp.wiki",
   "repository": {
     "type": "git",
