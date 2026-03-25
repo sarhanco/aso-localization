@@ -1,38 +1,75 @@
 # ASO Localization
 
-AI-powered App Store & Google Play listing localization tool. Translate your app's metadata to 55+ languages with Claude AI, complete with quality checks and export options.
+Free, open-source desktop tool for localizing your App Store & Google Play listings into 52+ languages. Not just translation — full localization adapted to each market's culture, search behavior, and app store best practices.
+
+Supports **Claude AI**, **OpenAI**, **Google Translate (Free & API)**, and **DeepL** as localization engines.
+
+Built by [mobileapp.wiki](https://mobileapp.wiki)
+
+---
+
+## App Interface
+
+![App Interface](screenshots/app-interface.jpg)
+
+## App Settings
+
+![App Settings](screenshots/app-settings.jpg)
+
+---
+
+## What is ASO Localization?
+
+ASO (App Store Optimization) Localization is the process of adapting your app's store listing — name, description, keywords, and promotional texts — for different markets. Unlike simple translation, localization considers:
+
+- How users in each market actually search for apps
+- Cultural differences in marketing language
+- Platform-specific character limits and formatting rules
+- Local idioms, expressions, and terminology
+
+This tool automates the entire process using AI-powered localization engines.
 
 ## Features
 
-- **Apple + Google Play** field templates (App Name, Subtitle, Description, Keywords, What's New, Promotional Text, Short Description)
-- **55 languages** with native names and flags
-- **Claude AI** translations (natural, marketing-friendly, not literal)
-- **Quality checks** - Character limit validation, brand name protection, hyphen/dash detection, missing translation alerts
-- **Keyword localization** - Separate keyword management optimized for local search behavior
-- **Multi-app support** - Manage multiple apps in one place
-- **Export** - Apple .strings, Google CSV, JSON, or bulk ZIP
-- **Offline** - All data stored locally in SQLite, no cloud dependency
-- **Dark theme** - Clean, minimal UI
+- **Multi-Engine Support** — Choose from Claude AI, OpenAI GPT models, Google Translate (free or API), or DeepL
+- **52+ Target Languages** — Organized by region (Americas, Europe, Asia & Pacific, Middle East & Africa)
+- **Apple + Google Play** — Separate field management per platform (App Name, Subtitle, Description, Promotional Text, Short Description)
+- **ASO Keywords** — Platform-specific keyword management optimized for local search behavior
+- **Quality Checks** — Character limit validation, hyphen/dash detection, brand name protection, missing localization alerts
+- **Dashboard** — Overview cards with store preview, localization status, and quality metrics
+- **Export** — Apple .strings, Google Play CSV, JSON (all languages), or folder export for CI/CD
+- **Multi-Language UI** — App interface available in English, Turkish, German, and French
+- **Source Language Flexibility** — Write your content in any language, not just English
+- **Offline & Private** — All data stored locally in SQLite. Your API keys never leave your machine
+- **Dark Theme** — Clean, modern interface with Iconify icons
 
-## Setup
+## Getting Started
 
-1. Clone the repository
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Copy `.env.example` to `.env` and add your Anthropic API key:
-   ```bash
-   cp .env.example .env
-   ```
-4. Get your API key from [console.anthropic.com](https://console.anthropic.com/)
+### Prerequisites
 
-5. Run in development:
-   ```bash
-   npm run dev
-   ```
+- [Node.js](https://nodejs.org/) 18+
+- An API key from one of the supported engines (or use Google Translate Free — no key needed)
 
-## Build
+### Installation
+
+```bash
+git clone https://github.com/sarhanco/aso-localization.git
+cd aso-localization
+npm install
+```
+
+### Run
+
+```bash
+npm run dev
+```
+
+On first launch, a setup wizard will guide you through:
+1. **Choose your UI language** (English, Turkish, German, or French)
+2. **Select a localization engine** (Claude AI, OpenAI, Google Translate Free, Google Translate API, or DeepL)
+3. **Enter your API key** (not required for Google Translate Free)
+
+### Build
 
 ```bash
 npm run build
@@ -42,31 +79,72 @@ Built files will be in the `out/` directory.
 
 ## How It Works
 
-1. **Create an app** - Select Apple, Google, or both platforms
-2. **Fill in your content** - Write your English metadata (title, description, keywords)
-3. **Select languages** - Pick from 55+ languages
-4. **Translate** - Claude AI translates everything with app store context
-5. **Review** - Check quality issues (character limits, brand names, missing translations)
-6. **Export** - Download as .strings, CSV, JSON, or ZIP
+1. **Create an app** — Select Apple, Google, or both platforms
+2. **Fill in your content** — Write your store listing in your source language
+3. **Add ASO keywords** — Separate keyword lists for each platform
+4. **Select target languages** — Pick from 52+ languages organized by region
+5. **Localize** — AI adapts your content for each market (not literal translation)
+6. **Review** — Check quality issues, preview localizations per platform and language
+7. **Export** — Download as .strings, CSV, JSON, or folder
+
+## Localization Quality
+
+The AI is configured to:
+
+- **Localize, not translate** — Adapts content culturally for each target market
+- **Professional tone** — Corporate, polished language as if a native marketing team wrote it
+- **No hyphens or dashes** — Strict ASO best practice, sentences are rephrased entirely
+- **Brand name protection** — Keeps app names, brand names, and technical terms untranslated
+- **Character limit compliance** — Shortens while preserving core meaning
+- **Format preservation** — Maintains line breaks, paragraphs, bullet points, and section headers
+- **Search-optimized keywords** — Keywords are localized based on actual search behavior, not literal translation
+
+## Supported Engines
+
+| Engine | Type | API Key Required | Best For |
+|--------|------|-----------------|----------|
+| Claude AI | AI (Prompt-based) | Yes | Nuanced, marketing-friendly localizations |
+| OpenAI (GPT) | AI (Prompt-based) | Yes | Fast, accurate localizations |
+| Google Translate (Free) | Direct Translation | No | Quick localizations, no cost |
+| Google Translate (API) | Direct Translation | Yes | Reliable, high-volume |
+| DeepL | Direct Translation | Yes | High-quality European languages |
 
 ## Tech Stack
 
-- Electron + electron-vite
-- React 19 + TypeScript
-- SQLite (sql.js) - local database
-- Claude AI (Anthropic SDK) - translations
-- Inter font - clean typography
+- **Electron** + electron-vite — Desktop app framework
+- **React 19** + TypeScript — UI layer
+- **SQLite** (sql.js) — Local database, no server needed
+- **Anthropic SDK** — Claude AI integration
+- **OpenAI SDK** — GPT model integration
+- **Iconify** — Icon system
+- **flagcdn.com** — Country flag images
 
-## Translation Quality
+## Project Structure
 
-The AI is configured to:
-- Translate naturally for each locale (not word-by-word)
-- Use marketing-friendly language appropriate for app stores
-- Never use hyphens or dashes (common ASO best practice)
-- Keep brand names and technical terms untranslated
-- Respect character limits (shortens while preserving meaning)
-- Adapt idioms to local equivalents
+```
+src/
+  main/
+    index.ts          — Electron main process, IPC handlers
+    database.ts       — SQLite schema, migrations, CRUD
+    engines.ts        — Translation engine abstraction (Claude, OpenAI, Google, DeepL)
+  preload/
+    index.ts          — IPC bridge (context isolation)
+  renderer/
+    App.tsx           — Main UI component
+    styles.css        — Dark theme styling
+    lib/
+      i18n.ts         — Multi-language UI system (EN/TR/DE/FR)
+      languages.ts    — 52+ target language definitions
+      platformTemplates.ts — Apple/Google field templates
+      qualityChecks.ts     — Translation quality validation
+      types.ts        — TypeScript interfaces
+```
 
 ## License
 
 MIT
+
+## Links
+
+- Website: [mobileapp.wiki](https://mobileapp.wiki)
+- GitHub: [github.com/sarhanco](https://github.com/sarhanco)
